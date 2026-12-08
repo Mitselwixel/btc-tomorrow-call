@@ -15,6 +15,9 @@ ENTRY = (
 
 
 def main():
+    # The bounty gate requires exactly one UTF-8 text of 1-400 characters.
+    if not 1 <= len(ENTRY) <= 400:
+        raise ValueError(f"entry must be 1-400 characters, got {len(ENTRY)}")
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(ENTRY)
